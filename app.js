@@ -22,7 +22,7 @@ app.post("/login", (req, res) => {
     const { username, role } = req.body
     req.session.user = { username, role }
     res.cookie("user", username)
-    res.send("Login successful")
+    res.send("login successful")
 })
 
 app.get("/courses", (req, res) => {
@@ -39,7 +39,7 @@ app.get("/create-course", (req, res) => {
     if (req.session.user.role !== "instructor") {
         return res.send("Access denied")
     }
-    res.send("Course created")
+    res.send("course created")
 })
 
 app.get("/profile", (req, res) => {
